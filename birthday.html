@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 21 Years Old</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #ffdae9;
+            --dark-pink: #ff85a1;
+            --accent-pink: #ff4d6d;
+            --white: #ffffff;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background-color: var(--soft-pink);
+            height: 100%;
+        }
+
+        /* Background Animasi */
+        .floating-cakes {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; 
+            z-index: 1;
+        }
+
+        .cake-particle {
+            position: absolute;
+            font-size: 30px;
+            animation: fly 8s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-20vh) rotate(360deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100vw; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .screen {
+            display: none;
+            width: 90%; max-width: 500px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        .active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 133, 161, 0.15);
+            color: var(--dark-pink);
+        }
+
+        /* --- STYLING API REALISTIS --- */
+        #cake-display {
+            font-size: 80px;
+            position: relative;
+            display: inline-block;
+            margin: 40px 0 20px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 90%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 35px;
+            background: #ffda00;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px #ffda00, 0 0 25px #ff8100;
+            animation: real-flicker 0.1s infinite alternate;
+            filter: blur(0.5px);
+            transition: all 0.6s ease;
+        }
+
+        .flame::after {
+            content: '';
+            position: absolute;
+            top: 5px; left: -2px;
+            width: 20px; height: 35px;
+            background: #ff8100;
+            border-radius: 50% 50% 20% 20%;
+            opacity: 0.7;
+        }
+
+        .flame::before {
+            content: '';
+            position: absolute;
+            bottom: 5px; left: 4px;
+            width: 8px; height: 18px;
+            background: #fff;
+            border-radius: 50% 50% 20% 20%;
+            opacity: 0.9;
+            z-index: 2;
+        }
+
+        @keyframes real-flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-1deg); }
+            100% { transform: translateX(-50%) scale(1.05) rotate(1deg); }
+        }
+
+        .extinguished {
+            opacity: 0 !important;
+            transform: translateX(-50%) translateY(-20px) scale(0) !important;
+        }
+
+        /* Menu & Buttons */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px; margin-top: 25px;
+        }
+
+        .menu-card {
+            background: white; padding: 15px 5px;
+            border-radius: 20px; cursor: pointer;
+            transition: 0.3s; box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        .menu-card:hover { transform: translateY(-5px); }
+
+        .btn-main {
+            background: var(--dark-pink); color: white; border: none;
+            padding: 12px 25px; border-radius: 50px; font-weight: 600; cursor: pointer;
+        }
+
+        .btn-back {
+            background: none; border: 1px solid var(--dark-pink); color: var(--dark-pink);
+            padding: 8px 20px; border-radius: 50px; cursor: pointer; font-size: 12px; margin-top: 15px;
+        }
+
+        /* Gallery */
+        .gallery { width: 100%; overflow: hidden; margin: 20px 0; }
+        .gallery-inner { display: flex; gap: 15px; width: max-content; animation: scroll-loop 15s linear infinite; }
+        @keyframes scroll-loop { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .video-wrapper { flex-shrink: 0; width: 140px; height: 210px; background: #000; border-radius: 15px; overflow: hidden; border: 3px solid white; }
+        .video-wrapper video { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="bgmusic.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="floating-cakes" id="cakeBg"></div>
+
+    <div class="container">
+        <div id="screen-start" class="screen active">
+            <div class="content-box">
+                <h1>It's your special day! ✨</h1>
+                <div style="font-size: 60px; margin: 20px;">🎁</div>
+                <button class="btn-main" onclick="showScreen('screen-menu')">Unlock Now</button>
+            </div>
+        </div>
+
+        <div id="screen-menu" class="screen">
+            <div class="content-box">
+                <h2>"Buka kotak nya satu satu dari paling kiri ya!"</h2>
+                <div class="menu-grid">
+                    <div class="menu-card" onclick="showScreen('screen-wish')"><div>📅</div><p>Wish!</p></div>
+                    <div class="menu-card" onclick="showScreen('screen-memories')"><div>🖼️</div><p>Memories</p></div>
+                    <div class="menu-card" onclick="showScreen('screen-words')"><div>✉️</div><p>Words</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-wish" class="screen">
+            <div class="content-box">
+                <h3>Make a Wish! 🎂</h3>
+                <div id="cake-display" onclick="extinguishFlame()">
+                    <div class="flame" id="lilin"></div>
+                    <span>🎂</span>
+                </div>
+                <p id="mic-text">Tiup atau klik lilinnya!</p>
+                <button class="btn-back" onclick="showScreen('screen-menu')">Kembali</button>
+            </div>
+        </div>
+
+        <div id="screen-memories" class="screen">
+            <div class="content-box">
+                <h3>Core Memories 📸</h3>
+                <div class="gallery">
+                    <div class="gallery-inner">
+                        <div class="video-wrapper"><video src="video1.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video2.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video3.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video4.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video5.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video6.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video7.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video8.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video1.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video2.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video3.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video4.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video5.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video6.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video7.mp4" autoplay loop muted playsinline></video></div>
+                        <div class="video-wrapper"><video src="video8.mp4" autoplay loop muted playsinline></video></div>
+                    </div>
+                </div>
+                <button class="btn-back" onclick="showScreen('screen-menu')">Kembali</button>
+            </div>
+        </div>
+
+        <div id="screen-words" class="screen">
+            <div class="content-box">
+                <div style="text-align: left;">
+                    <h3>Selamat bertambah usia, Elsa Verisca ❤️</h3>
+                    <p>Kenapa "Amin Paling Serius?"</p>
+                    <p>Karena doa yang sedang kusemogakan saat ini adalah doa paling serius yang sedang aku langitkan.</p>
+                    <p>Sedikit dan kurang nya, semoga seiring bertambah nya usia, bertambah juga rezeki serta kebaikan di dalam nya.</p>
+                    <p>Banyak dan lebih nya, kusemogakan via chat ya hihi</p>
+                </div>
+                <button class="btn-back" onclick="showScreen('screen-menu')">Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animasi Background
+        const cakeBg = document.getElementById('cakeBg');
+        const items = ['🎂', '🧁', '🍰', '✨'];
+        for (let i = 0; i < 15; i++) {
+            let div = document.createElement('div');
+            div.className = 'cake-particle';
+            div.innerText = items[Math.floor(Math.random() * items.length)];
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            div.style.animationDelay = (Math.random() * 5) + 's';
+            cakeBg.appendChild(div);
+        }
+
+        // Navigasi
+        function showScreen(id) {
+            playMusic();
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'screen-wish') {
+                // Reset lilin jika masuk kembali
+                document.getElementById('lilin').classList.remove('extinguished');
+                document.getElementById('mic-text').innerText = "Tiup atau klik lilinnya!";
+                startMic();
+            }
+        }
+
+        function playMusic() {
+            const audio = document.getElementById('bgMusic');
+            if (audio.paused) audio.play().catch(() => {});
+        }
+
+        // Matikan Api
+        function extinguishFlame() {
+            const lilin = document.getElementById('lilin');
+            const teks = document.getElementById('mic-text');
+            lilin.classList.add('extinguished');
+            teks.innerHTML = "<b>Aamiinn Allahumma Aamiinn! ✨</b>";
+        }
+
+        // Mic Logic
+        let micStarted = false;
+        async function startMic() {
+            if(micStarted) return;
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                micStarted = true;
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const analyser = audioCtx.createAnalyser();
+                const source = audioCtx.createMediaStreamSource(stream);
+                source.connect(analyser);
+                analyser.fftSize = 256;
+                const data = new Uint8Array(analyser.frequencyBinCount);
+
+                function check() {
+                    analyser.getByteFrequencyData(data);
+                    let vol = data.reduce((a, b) => a + b) / data.length;
+                    if (vol > 50) { extinguishFlame(); } 
+                    else { requestAnimationFrame(check); }
+                }
+                check();
+            } catch (e) {
+                console.log("Mic ditolak/tidak ada");
+            }
+        }
+    </script>
+</body>
+</html>
